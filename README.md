@@ -1,12 +1,12 @@
-# TF-SUM: Training-free Video Summarization via Language-centric Reasoning
-> **TF-SUM** is an innovative training-free video summarization framework designed to generate high-quality summaries without relying on any training data or manual annotations. It fully exploits the reasoning capabilities of pre-trained Large Vision-Language Models (LVLMs) and Large Language Models (LLMs). Specifically, an LVLM is first utilized to generate temporally-aware textual descriptions for video frames, where noisy captions are filtered via cross-modal similarity. Subsequently, an LLM performs hierarchical semantic reasoning on these textual summaries to infer both frame-level and segment-level importance scores. Finally, visual similarity mechanisms are applied to eliminate redundant content and refine the importance distribution. Extensive experiments demonstrate that TF-SUM achieves competitive performance compared to state-of-the-art methods.
+# TF-SUM: Task-Specific Training-Free Video Summarization via Language-centric Reasoning
+> **TF-SUM** uses pretrained large vision-language models (LVLMs) and large language models (LLMs) without task-specific training or fine-tuning. It generates frame-level captions, refines them by video-wide semantic matching, and uses hierarchical language reasoning to estimate frame- and segment-level importance. Cross-modal similarity then refines the importance scores. TF-SUM achieves F<sub>1</sub> scores of 44.3%, 58.8%, 48.65%, and 22.1% on SumMe, TVSum, QFVS, and VideoXum, respectively.
 
 ## Hardware 
 - **GPUs**: 2 × NVIDIA Tesla V100-SXM2-32GB  
 - **CPU**: Standard compute node (details not specified)  
 - **CUDA Version**: 12.2  
 - **Operating System**: Ubuntu 20.04.5 LTS  
-> Note: TF-SUM is training-free, but efficient inference with LVLMs and LLMs requires GPUs with sufficient memory (32GB+ recommended).
+> Note: Running the pretrained LVLMs and LLMs requires GPUs with sufficient memory (32 GB or more recommended).
 
 ## Getting Started
 
