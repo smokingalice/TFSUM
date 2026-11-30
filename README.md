@@ -12,7 +12,7 @@
 
 Clone the repository to your local machine:
    ```bash
-   git clone .......
+   git clone https://github.com/smokingalice/TFSUM.git
    cd TFSUM
    ```
 Set up the conda environment:
@@ -72,6 +72,11 @@ datasets📁/
 | QFVS | [Annotations and query summaries (UniVTG mirror)](https://drive.google.com/drive/folders/18RpOVDrroY2gZ82ISObjAwWZz-i84XhD) · [Source videos (UT Egocentric)](https://vision.cs.utexas.edu/projects/egocentric_data/UT_Egocentric_Dataset.html) |
 | VideoXum | [Official annotations](https://huggingface.co/datasets/jylins/videoxum/tree/main) · [Source videos (ActivityNet Captions)](https://huggingface.co/datasets/Leyo/ActivityNet_Captions/tree/main) |
 
+- For **QFVS**, put the four source videos (P01--P04) in `datasets/QFVS/QFVS_dataset/videos/`. Place `Tags.mat` and the extracted query annotations in `datasets/QFVS/QFVS_dataset/annotations/`, keeping the annotation subdirectories from the download.
+- For **VideoXum**, put the test videos in `datasets/VideoXum/videos/` and `test_videoxum.json` in `datasets/VideoXum/annotations/`. Keep the video filenames aligned with the annotation IDs. The reported results use the 3,199 available videos from the official 4,000-video test split and their corresponding annotations.
+
+The stages after frame extraction read `frames/` and `annotations/annotations.txt` under the dataset root. If you prepare frames separately, use `frames/<video_id>/000000.jpg` onward and add one line per video to `annotations.txt` in the form `<video_id> 0 <last_frame_index> 0`.
+
 ## Model Preparation
 The large language model used in this project is **LLaMA 2**, specifically the **llama-2-13b-chat** version.
 
@@ -112,5 +117,7 @@ To run the full summarization pipeline on the **TVSum** dataset, execute the fol
    ```bash
    bash run_scripts/TVSum/8_evaluate_tvsum.sh
    ```
-The same procedure applies to the **SumMe** dataset (under `run_scripts/SumMe`).  If you want to apply TF-SUM to your **own dataset**, simply modify the file paths in the corresponding scripts, and ensure that your dataset includes annotation files (e.g., `.tsv`, `.mat`, or `.h5`) similar to those used in TVSum or SumMe.
+**SumMe**, **QFVS**, and **VideoXum** use the same full TF-SUM pipeline shown above. Their dataset-specific scripts are in `run_scripts/SumMe/`, `run_scripts/QFVS/`, and `run_scripts/VideoXum/`. From the repository root, use the same stage order as TVSum: `1`, `2`, `3`, `4`, `5.1`, `5.2`, `6`, `7`, and `8`. Set the dataset root, frame directory, and local model paths in the corresponding scripts before running them. For VideoXum, set `root_path` in `2_frame_caption_videoxum.sh` to the VideoXum `frames/` directory.
+
+If you want to apply TF-SUM to your **own dataset**, modify the file paths in the corresponding scripts and provide annotation files (e.g., `.tsv`, `.mat`, or `.h5`) similar to those used in TVSum or SumMe.
 > ⚠️ **Make sure to execute the scripts in the correct order. Running them out of sequence will result in errors.**
