@@ -94,7 +94,18 @@ The vision-language models **BLIP-2** and **ImageBind** will be automatically do
 
 ## Pipeline Execution
 
-To run the full summarization pipeline on the **TVSum** dataset, execute the following scripts in order:
+From the repository root, run the scripts in the directory for your dataset. All four datasets follow the same stage order of `1`, `2`, `3`, `4`, `5.1`, `5.2`, `6`, `7`, and `8`.
+
+| Dataset | Script directory |
+| --- | --- |
+| TVSum | [`run_scripts/TVSum/`](run_scripts/TVSum/) |
+| SumMe | [`run_scripts/SumMe/`](run_scripts/SumMe/) |
+| QFVS | [`run_scripts/QFVS/`](run_scripts/QFVS/) |
+| VideoXum | [`run_scripts/VideoXum/`](run_scripts/VideoXum/) |
+
+Set the dataset root, frame directory, and local model paths in the corresponding scripts before running them. For VideoXum, set `root_path` in `2_frame_caption_videoxum.sh` to the VideoXum `frames/` directory.
+
+The commands below show the full pipeline for **TVSum**.
 
 **Extract frame captions and refine them using visual features**:
    ```bash
@@ -117,7 +128,5 @@ To run the full summarization pipeline on the **TVSum** dataset, execute the fol
    ```bash
    bash run_scripts/TVSum/8_evaluate_tvsum.sh
    ```
-**SumMe**, **QFVS**, and **VideoXum** use the same full TF-SUM pipeline shown above. Their dataset-specific scripts are in `run_scripts/SumMe/`, `run_scripts/QFVS/`, and `run_scripts/VideoXum/`. From the repository root, use the same stage order as TVSum: `1`, `2`, `3`, `4`, `5.1`, `5.2`, `6`, `7`, and `8`. Set the dataset root, frame directory, and local model paths in the corresponding scripts before running them. For VideoXum, set `root_path` in `2_frame_caption_videoxum.sh` to the VideoXum `frames/` directory.
-
 If you want to apply TF-SUM to your **own dataset**, modify the file paths in the corresponding scripts and provide annotation files (e.g., `.tsv`, `.mat`, or `.h5`) similar to those used in TVSum or SumMe.
 > ⚠️ **Make sure to execute the scripts in the correct order. Running them out of sequence will result in errors.**
